@@ -102,6 +102,7 @@ export type Footer = MultiColumnFooter | SimpleFooter;
 type TableOfContents = {
   minHeadingLevel: number;
   maxHeadingLevel: number;
+  hideable: boolean;
 };
 
 // TODO Docusaurus v4: use interface + declaration merging to enhance

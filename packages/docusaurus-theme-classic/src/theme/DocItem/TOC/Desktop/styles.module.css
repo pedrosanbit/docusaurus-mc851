@@ -1,0 +1,93 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.collapseTOCButton,
+.tocCollapsedRail {
+  display: none;
+}
+
+@media (width >= 997px) {
+  .tocContainer {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1rem);
+  }
+
+  .tocHeader {
+    font-size: inherit;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .tocContentsList {
+    max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem + 5rem));
+    position: static;
+    top: auto;
+  }
+
+  .collapseTOCButton {
+    align-items: center;
+    background-color: var(--ifm-background-surface-color);
+    border: 1px solid var(--ifm-toc-border-color);
+    border-radius: 0;
+    display: flex;
+    flex-shrink: 0;
+    height: 40px;
+    justify-content: center;
+    transition: background-color var(--ifm-transition-fast) ease;
+    width: 100%;
+  }
+
+  .collapseTOCButton:hover,
+  .collapseTOCButton:focus {
+    background-color: var(--ifm-hover-overlay);
+  }
+
+  .collapseTOCButtonIcon {
+    transform: rotate(0);
+  }
+
+  [dir='rtl'] .collapseTOCButtonIcon {
+    transform: rotate(180deg);
+  }
+
+  .tocCollapsedRail {
+    align-items: flex-start;
+    display: flex;
+    height: calc(100vh - (var(--ifm-navbar-height) + 1rem));
+    justify-content: center;
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1rem);
+    width: 100%;
+  }
+
+  .expandTOCButton {
+    align-items: center;
+    background-color: var(--ifm-background-surface-color);
+    border: 1px solid var(--ifm-toc-border-color);
+    border-radius: 0;
+    display: flex;
+    flex-shrink: 0;
+    height: 40px;
+    justify-content: center;
+    transition: background-color var(--ifm-transition-fast) ease;
+    width: 100%;
+  }
+
+  .expandTOCButton:hover,
+  .expandTOCButton:focus {
+    background-color: var(--ifm-hover-overlay);
+  }
+
+  .expandTOCButtonIcon {
+    transform: rotate(180deg);
+  }
+
+  [dir='rtl'] .expandTOCButtonIcon {
+    transform: rotate(0);
+  }
+}

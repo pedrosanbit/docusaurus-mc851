@@ -605,6 +605,9 @@ export default async function createConfigAsync() {
           autoCollapseCategories: true,
         },
       },
+      tableOfContents: {
+        hideable: true,
+      },
       colorMode: {
         defaultMode: 'light',
         disableSwitch: false,

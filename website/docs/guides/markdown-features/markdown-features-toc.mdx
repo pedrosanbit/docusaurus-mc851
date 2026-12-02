@@ -99,6 +99,8 @@ Generated heading IDs will be guaranteed to be unique on each page, but if you u
 
 Each Markdown document displays a table of contents on the top-right corner. By default, this table only shows h2 and h3 headings, which should be sufficient for an overview of the page structure. In case you need to change the range of headings displayed, you can customize the minimum and maximum heading level — either per page or globally.
 
+On desktop, **On this page** labels the table of contents. To let users hide the column and give the document more space, set tableOfContents.hideable to true in the theme configuration. When enabled, the table of contents is expanded by default; use the button below the headings to collapse it.
+
 To set the heading level for a particular page, use the `toc_min_heading_level` and `toc_max_heading_level` front matter.
 
 ```md title="myDoc.md"

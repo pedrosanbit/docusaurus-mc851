@@ -81,6 +81,7 @@ export const DEFAULT_CONFIG: ThemeConfig = {
   tableOfContents: {
     minHeadingLevel: 2,
     maxHeadingLevel: 3,
+    hideable: false,
   },
 };
 
@@ -433,6 +434,7 @@ export const ThemeConfigSchema = Joi.object<ThemeConfig>({
       .min(2)
       .max(6)
       .default(DEFAULT_CONFIG.tableOfContents.maxHeadingLevel),
+    hideable: Joi.bool().default(DEFAULT_CONFIG.tableOfContents.hideable),
   }).default(DEFAULT_CONFIG.tableOfContents),
 });
 

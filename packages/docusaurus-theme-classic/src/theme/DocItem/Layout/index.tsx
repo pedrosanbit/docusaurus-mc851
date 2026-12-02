@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useState} from 'react';
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import {useWindowSize} from '@docusaurus/theme-common';
@@ -25,7 +26,10 @@ import styles from './styles.module.css';
 /**
  * Decide if the toc should be rendered, on mobile or desktop viewports
  */
-function useDocTOC() {
+function useDocTOC(
+  desktopTOCCollapsed: boolean,
+  onDesktopTOCToggle: () => void,
+) {
   const {frontMatter, toc} = useDoc();
   const windowSize = useWindowSize();
 
@@ -36,22 +40,33 @@ function useDocTOC() {
 
   const desktop =
     canRender && (windowSize === 'desktop' || windowSize === 'ssr') ? (
-      <DocItemTOCDesktop />
+      <DocItemTOCDesktop
+        tocCollapsed={desktopTOCCollapsed}
+        onToggleTOC={onDesktopTOCToggle}
+      />
     ) : undefined;
 
   return {
-    hidden,
     mobile,
     desktop,
   };
 }
 
 export default function DocItemLayout({children}: Props): ReactNode {
-  const docTOC = useDocTOC();
+  const [desktopTOCCollapsed, setDesktopTOCCollapsed] = useState(false);
+  const docTOC = useDocTOC(desktopTOCCollapsed, () =>
+    setDesktopTOCCollapsed((collapsed) => !collapsed),
+  );
   const {metadata} = useDoc();
+  const hasDesktopTOC = docTOC.desktop !== undefined;
+  const docItemColClassName = clsx(
+    hasDesktopTOC && !desktopTOCCollapsed && styles.docItemCol,
+    hasDesktopTOC && desktopTOCCollapsed && styles.docItemColExpanded,
+  );
+
   return (
     <div className="row">
-      <div className={clsx('col', !docTOC.hidden && styles.docItemCol)}>
+      <div className={clsx('col', docItemColClassName)}>
         <ContentVisibility metadata={metadata} />
         <DocVersionBanner />
         <div className={styles.docItemContainer}>
@@ -65,7 +80,15 @@ export default function DocItemLayout({children}: Props): ReactNode {
           <DocItemPaginator />
         </div>
       </div>
-      {docTOC.desktop && <div className="col col--3">{docTOC.desktop}</div>}
+      {docTOC.desktop && (
+        <div
+          className={clsx(
+            'col',
+            desktopTOCCollapsed ? styles.docTOCColumnCollapsed : 'col--3',
+          )}>
+          {docTOC.desktop}
+        </div>
+      )}
     </div>
   );
 }

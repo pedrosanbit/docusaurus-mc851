@@ -1090,6 +1090,7 @@ You can adjust the default table of contents via `themeConfig.tableOfContents`.
 | --- | --- | --- | --- |
 | `minHeadingLevel` | `number` | `2` | The minimum heading level shown in the table of contents. Must be between 2 and 6 and lower or equal to the max value. |
 | `maxHeadingLevel` | `number` | `3` | Max heading level displayed in the TOC. Should be an integer between 2 and 6. |
+| `hideable` | `boolean` | `false` | Whether users can hide the desktop table of contents column. |
 
 ```mdx-code-block
 </APITable>
@@ -1104,6 +1105,7 @@ export default {
     tableOfContents: {
       minHeadingLevel: 2,
       maxHeadingLevel: 5,
+      hideable: true,
     },
     // highlight-end
   },

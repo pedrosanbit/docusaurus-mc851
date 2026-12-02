@@ -141,6 +141,10 @@ describe('themeConfig', () => {
         defaultLanguage: 'javascript',
         additionalLanguages: ['kotlin', 'java'],
       },
+      tableOfContents: {
+        ...userConfig.tableOfContents,
+        hideable: DEFAULT_CONFIG.tableOfContents.hideable,
+      },
     });
   });
 
@@ -689,6 +693,7 @@ describe('themeConfig', () => {
         tableOfContents: {
           minHeadingLevel: DEFAULT_CONFIG.tableOfContents.minHeadingLevel,
           maxHeadingLevel: DEFAULT_CONFIG.tableOfContents.maxHeadingLevel,
+          hideable: DEFAULT_CONFIG.tableOfContents.hideable,
         },
       });
     });
@@ -700,6 +705,7 @@ describe('themeConfig', () => {
         tableOfContents: {
           minHeadingLevel: DEFAULT_CONFIG.tableOfContents.minHeadingLevel,
           maxHeadingLevel: DEFAULT_CONFIG.tableOfContents.maxHeadingLevel,
+          hideable: DEFAULT_CONFIG.tableOfContents.hideable,
         },
       });
     });
@@ -713,6 +719,7 @@ describe('themeConfig', () => {
         tableOfContents: {
           minHeadingLevel: 3,
           maxHeadingLevel: DEFAULT_CONFIG.tableOfContents.maxHeadingLevel,
+          hideable: DEFAULT_CONFIG.tableOfContents.hideable,
         },
       });
     });
@@ -726,6 +733,21 @@ describe('themeConfig', () => {
         tableOfContents: {
           minHeadingLevel: DEFAULT_CONFIG.tableOfContents.minHeadingLevel,
           maxHeadingLevel: 5,
+          hideable: DEFAULT_CONFIG.tableOfContents.hideable,
+        },
+      });
+    });
+
+    it('accepts hideable', () => {
+      const tableOfContents = {
+        hideable: true,
+      };
+      expect(testValidateThemeConfig({tableOfContents})).toEqual({
+        ...DEFAULT_CONFIG,
+        tableOfContents: {
+          minHeadingLevel: DEFAULT_CONFIG.tableOfContents.minHeadingLevel,
+          maxHeadingLevel: DEFAULT_CONFIG.tableOfContents.maxHeadingLevel,
+          hideable: true,
         },
       });
     });

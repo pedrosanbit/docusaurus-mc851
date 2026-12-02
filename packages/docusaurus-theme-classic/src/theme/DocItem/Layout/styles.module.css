@@ -11,7 +11,24 @@
 }
 
 @media (width >= 997px) {
+  :root {
+    --doc-toc-collapsed-column-width: calc(
+      30px + var(--ifm-spacing-horizontal)
+    );
+  }
+
   .docItemCol {
     max-width: 75% !important;
+  }
+
+  .docItemColExpanded {
+    max-width: calc(100% - var(--doc-toc-collapsed-column-width));
+  }
+
+  .docTOCColumnCollapsed {
+    flex: 0 0 var(--doc-toc-collapsed-column-width);
+    max-width: var(--doc-toc-collapsed-column-width);
+    padding-left: 0;
+    padding-right: var(--ifm-spacing-horizontal);
   }
 }

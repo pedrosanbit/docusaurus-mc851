@@ -683,7 +683,12 @@ declare module '@theme/DocItem/TOC/Mobile' {
 declare module '@theme/DocItem/TOC/Desktop' {
   import type {ReactNode} from 'react';
 
-  export default function DocItemTOCDesktop(): ReactNode;
+  export interface Props {
+    readonly tocCollapsed: boolean;
+    readonly onToggleTOC: () => void;
+  }
+
+  export default function DocItemTOCDesktop(props: Props): ReactNode;
 }
 
 declare module '@theme/DocItem/Paginator' {
